@@ -1,0 +1,4 @@
+pyscard
+cryptography
+tinyec
+asn1crypto
