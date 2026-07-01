@@ -25,7 +25,10 @@ Modern French CNIs (issued since 2021) embed a chip that stores biographic data 
 
 ## What to expect
 
-- All DGs accessible without EAC (Extended Access Control) are read. **DG3 (fingerprints) always returns `6982`** — biometric DGs require EAC with a terminal certificate, which is out of scope.
+> **Biometric data cannot be extracted by this tool.**
+> DG3 (fingerprints) and DG4 (iris scan) are protected by Extended Access Control (EAC), a PKI-based protocol that requires a government-issued terminal certificate. Without it, the card returns `6982` (security status not satisfied). This tool implements PACE-CAN only and has no EAC support.
+
+- All DGs accessible without EAC are read.
 - DG hash verification against EF.SOD is implemented. **Full CMS certificate chain verification is not yet implemented.**
 - DG13 parsing is best-effort, based on the field layout observed on French CNI samples — it is not a universal ICAO standard and may vary across card versions.
 - Reading uses short APDUs only, in chunks of `0xE0` bytes.
@@ -139,7 +142,7 @@ cnie/
 
 ## Known limitations
 
-- **No EAC support** — DG3 (fingerprints) and DG4 (iris) are inaccessible with PACE-CAN alone.
+- **No EAC support** — DG3 (fingerprints) and DG4 (iris scan) are protected by EAC (Extended Access Control), a PKI-based protocol requiring a government-issued terminal certificate. These DGs always return `6982` and **cannot be read by this tool**.
 - **No CMS signature verification** — EF.SOD embeds a CMS-signed structure with a certificate chain up to the CSCA (Country Signing Certificate Authority). Full chain verification is not yet implemented.
 - **DG13 is France-specific** — Field interpretation is based on observed samples and may be inaccurate for other card generations.
 - **Contact reader only** — NFC/contactless access has not been tested.
