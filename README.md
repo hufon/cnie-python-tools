@@ -25,6 +25,15 @@ Modern French CNIs (issued since 2021) embed a chip that stores biographic data 
 
 ## What to expect
 
+### Tested readers
+
+| Reader | Interface | Status |
+|---|---|---|
+| ACS ACR38U | Contact | ✅ Primary supported hardware |
+| ACS ACR39U | Contact | ✅ Primary supported hardware |
+| HID Omnikey 3021 | Contact | ✅ Primary supported hardware |
+| ACS ACR122U | Contactless (NFC) | ✅ Confirmed working (community report) — full PACE-CAN + DG1/DG2/DG11/DG12/DG13/DG14 read successfully |
+
 > **Biometric data cannot be extracted by this tool.**
 > DG3 (fingerprints) and DG4 (iris scan) are protected by Extended Access Control (EAC), a PKI-based protocol that requires a government-issued terminal certificate. Without it, the card returns `6982` (security status not satisfied). This tool implements PACE-CAN only and has no EAC support.
 
@@ -37,9 +46,12 @@ Modern French CNIs (issued since 2021) embed a chip that stores biographic data 
 
 ## Hardware requirement
 
-A **PC/SC-compatible contact smart card reader** is required (e.g. ACS ACR38U, ACS ACR39U, HID Omnikey 3021).
+A **PC/SC-compatible smart card reader** is required. This includes:
 
-> **Important:** This tool has been tested with a standard **contact** reader only, not with NFC/contactless readers. While the French CNI chip may be accessible via NFC on some readers, this has not been tested and is not supported.
+- **Contact readers** (e.g. ACS ACR38U, ACS ACR39U, HID Omnikey 3021) — primary supported hardware.
+- **NFC/contactless readers** (e.g. ACS ACR122U) — **confirmed working** for PACE-CAN authentication and DG1/DG2/DG11/DG12/DG13/DG14 reads. Community-tested, not part of the primary test matrix; results may vary depending on card positioning on the antenna.
+
+> **Note:** The French CNI chip supports a dual interface (contact + contactless), so both reader types can access it. Contactless reads may be more sensitive to card placement/timing than contact reads due to RF coupling.
 
 ---
 
@@ -145,7 +157,7 @@ cnie/
 - **No EAC support** — DG3 (fingerprints) and DG4 (iris scan) are protected by EAC (Extended Access Control), a PKI-based protocol requiring a government-issued terminal certificate. These DGs always return `6982` and **cannot be read by this tool**.
 - **No CMS signature verification** — EF.SOD embeds a CMS-signed structure with a certificate chain up to the CSCA (Country Signing Certificate Authority). Full chain verification is not yet implemented.
 - **DG13 is France-specific** — Field interpretation is based on observed samples and may be inaccurate for other card generations.
-- **Contact reader only** — NFC/contactless access has not been tested.
+- **Primarily tested with contact readers** — NFC/contactless access has been confirmed to work with the ACS ACR122U, but is not part of the primary test matrix. Behavior with other contactless readers is unverified.
 - **Short APDUs only** — APDU command chaining is not used.
 
 ---
