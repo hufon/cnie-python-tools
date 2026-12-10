@@ -32,6 +32,7 @@ Modern French CNIs (issued since 2021) embed a chip that stores biographic data 
 | ACS ACR38U | Contact | ✅ Primary supported hardware |
 | ACS ACR39U | Contact | ✅ Primary supported hardware |
 | HID Omnikey 3021 | Contact | ✅ Primary supported hardware |
+| Broadcom Corp 58200 | Contact | ✅ Primary supported hardware |
 | ACS ACR122U | Contactless (NFC) | ✅ Confirmed working (community report) — full PACE-CAN + DG1/DG2/DG11/DG12/DG13/DG14 read successfully |
 
 > **Biometric data cannot be extracted by this tool.**
@@ -48,7 +49,7 @@ Modern French CNIs (issued since 2021) embed a chip that stores biographic data 
 
 A **PC/SC-compatible smart card reader** is required. This includes:
 
-- **Contact readers** (e.g. ACS ACR38U, ACS ACR39U, HID Omnikey 3021) — primary supported hardware.
+- **Contact readers** (e.g. ACS ACR38U, ACS ACR39U, HID Omnikey 3021, Broadcom Corp 58200) — primary supported hardware.
 - **NFC/contactless readers** (e.g. ACS ACR122U) — **confirmed working** for PACE-CAN authentication and DG1/DG2/DG11/DG12/DG13/DG14 reads. Community-tested, not part of the primary test matrix; results may vary depending on card positioning on the antenna.
 
 > **Note:** The French CNI chip supports a dual interface (contact + contactless), so both reader types can access it. Contactless reads may be more sensitive to card placement/timing than contact reads due to RF coupling.
