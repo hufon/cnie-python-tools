@@ -113,7 +113,7 @@ cd cnie-python-tools
 uv sync
 ```
 
-- Using pip:
+- Using pip (in venv):
 ```bash
 #nix-shell -p git python315 pcsclite.dev pkg-config # on NixOS and then…
  
@@ -130,14 +130,23 @@ pip install -e .
 
 ## Usage
 
+- Using [uv](https://github.com/astral-sh/uv) (recommended):
 ```bash
-uv run cnie-dump --out ./dump
+#nix-shell -p uv # on NixOS and then…
+
+uv run dump-cnie.py --out ./dump
 ```
 
 The CAN (6-digit number printed on the front of the card, bottom-right) is prompted interactively with hidden input. It can also be passed directly:
-
 ```bash
-uv run cnie-dump --can 123456 --out ./dump
+#nix-shell -p uv # on NixOS and then…
+
+uv run dump-cnie.py --can 123456 --out ./dump
+```
+
+- Using pip (in venv):
+```bash
+/path/to/cnie/bin/python /path/to/cnie/cnie-python-tools/dump-cnie.py --out ./dump
 ```
 
 | Option | Description |
