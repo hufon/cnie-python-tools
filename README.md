@@ -130,18 +130,22 @@ pip install -e .
 
 ## Usage
 
+> on NixOS, `export LD_PRELOAD=$( find /nix/store/ -type f 2>/dev/null | grep -m1 libpcsclite.so.1 )` corrects any potential error `Failed to dlopen libpcsclite.so.1: libpcsclite.so.1: cannot open shared object file: No such file or directory!`.
+
 - Using [uv](https://github.com/astral-sh/uv) (recommended):
 ```bash
 #nix-shell -p uv # on NixOS and then…
 
-uv run dump-cnie.py --out ./dump
+cd /path/to/cnie-python-tools
+uv run cnie-dump --out ./dump
 ```
 
 The CAN (6-digit number printed on the front of the card, bottom-right) is prompted interactively with hidden input. It can also be passed directly:
 ```bash
 #nix-shell -p uv # on NixOS and then…
 
-uv run dump-cnie.py --can 123456 --out ./dump
+cd /path/to/cnie-python-tools
+uv run cnie-dump --can 123456 --out ./dump
 ```
 
 - Using pip (in venv):
