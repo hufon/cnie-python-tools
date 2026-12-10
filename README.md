@@ -72,23 +72,57 @@ sudo apt install pcscd libpcsclite-dev swig python3-dev
 sudo systemctl enable --now pcscd
 ```
 
+**NixOS:**
+
+```bash
+sudo nano /etc/nixos/configuration.nix
+```
+
+```nix
+  …
+  environment.systemPackages = with pkgs; [
+    …
+    pcsclite opensc # smart card packages
+  ];
+  services.pcscd = { # smart card service
+    enable = true;
+    plugins = [
+      pkgs.ccid
+    ];
+  };
+  …
+```
+
+```bash
+sudo nixos-rebuild test
+sudo nixos-rebuild switch
+```
+
 ---
 
 ## Installation
 
 Requires Python ≥ 3.11.
 
-Using [uv](https://github.com/astral-sh/uv) (recommended):
-
+- Using [uv](https://github.com/astral-sh/uv) (recommended):
 ```bash
+#nix-shell -p git uv pcsclite.dev pkg-config # on NixOS and then…
+ 
 git clone https://github.com/YOUR_USERNAME/cnie-python-tools.git
 cd cnie-python-tools
 uv sync
 ```
 
-Using pip:
-
+- Using pip:
 ```bash
+#nix-shell -p git python315 pcsclite.dev pkg-config # on NixOS and then…
+ 
+python -m venv cnie
+cd cnie
+source bin/activate
+ 
+git clone https://github.com/YOUR_USERNAME/cnie-python-tools.git
+cd cnie-python-tools
 pip install -e .
 ```
 
