@@ -183,7 +183,7 @@ let
     ];
     meta = {
       description = "Experimental toolkit for reading the French national identity card";
-      homepage = "https://github.com/patatetom/cnie-python-tools";
+      homepage = "https://github.com/hufon/cnie-python-tools";
       license = pkgs.lib.licenses.mit;
       mainProgram = "cnie-dump";
     };
