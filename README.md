@@ -156,6 +156,7 @@ uv run cnie-dump --can 123456 --out ./dump
 | Option | Description |
 |---|---|
 | `--can CAN` | Card Access Number (prompted if omitted) |
+| `--reader N` | PC/SC reader index (default: `0`) |
 | `--out DIR` | Output directory (default: `cnie_dump`) |
 | `--trace` | Print raw APDU and SM traces |
 | `--no-sod` | Skip reading EF.SOD |
