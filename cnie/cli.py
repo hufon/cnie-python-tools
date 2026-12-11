@@ -10,7 +10,7 @@ from typing import Any
 
 from cnie.lds import LdsReader
 from cnie.pace import Pace
-from cnie.pcsc import connect_first_reader
+from cnie.pcsc import connect_reader
 from cnie.secure_messaging import SecureMessaging
 
 
@@ -31,6 +31,7 @@ def to_jsonable(value: Any) -> Any:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lecture expérimentale CNI française via PACE-CAN + SM")
     parser.add_argument("--can", help="CAN de la carte. Omettre pour saisie masquée.")
+    parser.add_argument("--reader", type=int, default=0, metavar="N", help="Indice du lecteur PC/SC à utiliser (défaut: 0)")
     parser.add_argument("--out", default="cnie_dump", help="Dossier de sortie pour les EF/DG bruts et la photo")
     parser.add_argument("--trace", action="store_true", help="Trace APDU/SM")
     parser.add_argument("--no-sod", action="store_true", help="Ne pas lire EF.SOD")
@@ -39,7 +40,7 @@ def main() -> None:
     can = args.can or getpass("CAN de la carte, non affiché: ").strip()
     out = Path(args.out)
 
-    card = connect_first_reader(trace=args.trace)
+    card = connect_reader(args.reader, trace=args.trace)
     keys = Pace(card, trace=args.trace).authenticate_can(can)
     sm = SecureMessaging(card, keys.k_enc, keys.k_mac, trace=args.trace)
 
