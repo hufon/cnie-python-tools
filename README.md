@@ -201,7 +201,7 @@ pkgs.mkShell {
 
 ## Usage
 
-> On NixOS, `export LD_PRELOAD=$( find /nix/store/ -type f 2>/dev/null | grep -m1 libpcsclite.so.1 )` corrects any potential error `Failed to dlopen libpcsclite.so.1: libpcsclite.so.1: cannot open shared object file: No such file or directory!`.
+> On NixOS, using uv or pip, `export LD_PRELOAD=$( find /nix/store/ -type f 2>/dev/null | grep -m1 libpcsclite.so.1 )` corrects any potential error `Failed to dlopen libpcsclite.so.1: libpcsclite.so.1: cannot open shared object file: No such file or directory!`.
 
 - Using [uv](https://github.com/astral-sh/uv) (recommended):
 ```bash
