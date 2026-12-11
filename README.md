@@ -130,7 +130,7 @@ pip install -e .
 
 ## Usage
 
-> on NixOS, `export LD_PRELOAD=$( find /nix/store/ -type f 2>/dev/null | grep -m1 libpcsclite.so.1 )` corrects any potential error `Failed to dlopen libpcsclite.so.1: libpcsclite.so.1: cannot open shared object file: No such file or directory!`.
+> On NixOS, `export LD_PRELOAD=$( find /nix/store/ -type f 2>/dev/null | grep -m1 libpcsclite.so.1 )` corrects any potential error `Failed to dlopen libpcsclite.so.1: libpcsclite.so.1: cannot open shared object file: No such file or directory!`.
 
 - Using [uv](https://github.com/astral-sh/uv) (recommended):
 ```bash
@@ -159,6 +159,8 @@ uv run cnie-dump --can 123456 --out ./dump
 | `--out DIR` | Output directory (default: `cnie_dump`) |
 | `--trace` | Print raw APDU and SM traces |
 | `--no-sod` | Skip reading EF.SOD |
+
+> First smart cards reader (`0`) is used.
 
 ---
 
