@@ -126,6 +126,77 @@ cd cnie-python-tools
 pip install -e .
 ```
 
+- Using [nix](https://nix.dev/manual/nix/2.34/):
+```bash
+mkdir cnie-python-tools
+cd cnie-python-tools
+cat > shell.nix << '~~~~'
+{ pkgs ? import <nixpkgs> {} }:
+let
+  python = pkgs.python3.override {
+    packageOverrides = pyFinal: pyPrev: {
+      tinyec = pyFinal.buildPythonPackage (finalAttrs: {
+        pname = "tinyec";
+        version = "0.4.0";
+        pyproject = true;
+        src = pkgs.fetchFromGitHub {
+          owner = "alexmgr";
+          repo = "tinyec";
+          tag = "v${finalAttrs.version}";
+          hash = "sha256-tuAM6W0NhsXL7UjlfHAMmFfiyibqf5J/eb8e8Av40jo=";
+        };
+        build-system = [
+          pyFinal.setuptools
+        ];
+        pythonImportsCheck = [
+          "tinyec"
+        ];
+        meta = {
+          description = "A tiny elliptic curve library";
+          homepage = "https://github.com/alexmgr/tinyec";
+          license = pkgs.lib.licenses.gpl3Only;
+        };
+      });
+    };
+  };
+  cnie-python-tools = python.pkgs.buildPythonApplication (finalAttrs: {
+    pname = "cnie-python-tools";
+    version = "0.1.0";
+    pyproject = true;
+    src = pkgs.fetchFromGitHub {
+     owner = "hufon";
+     repo = "cnie-python-tools";
+     rev = "5071606ad7925738e9d858beebf5837ae8796029";
+     hash = "sha256-uk6QMUYA1pvcGw0GHeeMpPwmgAcC9f8IcdA/t1s3F4E=";
+    };
+    build-system = [
+      python.pkgs.hatchling
+    ];
+    dependencies = with python.pkgs; [
+      asn1crypto
+      cryptography
+      pyscard
+      tinyec
+    ];
+    pythonImportsCheck = [
+      "cnie"
+    ];
+    meta = {
+      description = "Experimental toolkit for reading the French national identity card";
+      homepage = "https://github.com/patatetom/cnie-python-tools";
+      license = pkgs.lib.licenses.mit;
+      mainProgram = "cnie-dump";
+    };
+  });
+in
+pkgs.mkShell {
+  packages = [
+    cnie-python-tools
+  ];
+}
+~~~~
+```
+
 ---
 
 ## Usage
@@ -151,6 +222,13 @@ uv run cnie-dump --can 123456 --out ./dump
 - Using pip (in venv):
 ```bash
 /path/to/cnie/bin/python /path/to/cnie/cnie-python-tools/dump-cnie.py --out ./dump
+```
+
+- Using [nix](https://nix.dev/manual/nix/2.34/):
+```bash
+cd /path/to/cnie-python-tools
+nix-shell
+cnie-dump --out ./dump
 ```
 
 | Option | Description |
