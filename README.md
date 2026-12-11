@@ -161,8 +161,6 @@ uv run cnie-dump --can 123456 --out ./dump
 | `--trace` | Print raw APDU and SM traces |
 | `--no-sod` | Skip reading EF.SOD |
 
-> First smart cards reader (`0`) is used.
-
 ---
 
 ## Output
